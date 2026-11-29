@@ -1,9 +1,10 @@
 <?php
 require_once "Conexion.php";
 
-$conn = Conexion::getInstance();
+$pdo = Conexion::getInstance();
+$conn = $pdo->getConnection();
 
-$results = $conn->getConnection()->query("SELECT * FROM usuarios;", MYSQLI_ASSOC);
+$results = $conn->query("SELECT * FROM usuarios;");
 foreach($results as $r){
     print_r($r);
     echo "<br>";

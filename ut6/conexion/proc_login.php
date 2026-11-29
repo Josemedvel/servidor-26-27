@@ -5,21 +5,14 @@ if(!isset($_POST["email"], $_POST["password"])){
     exit;
 }
 
-$email = htmlspecialchars(trim($_POST["email"]));
-$password = htmlspecialchars(trim($_POST["password"]));
+$email = trim($_POST["email"]);
+$password = trim($_POST["password"]);
 
 $conn = Conexion::getInstance();
 $sql = "SELECT email, password FROM usuarios WHERE email=? AND password=?;";
 
 $stmt = $conn->getConnection()->prepare($sql);
-$stmt->bind_param("ss", $email, $password);
-$res_email = null;
-$res_pass = null;
-$stmt->bind_result($results);
-$stmt->execute();
-$result = $stmt->get_result();
-var_dump($res_email);
-var_dump($res_pass);
+$stmt->execute([$email, $password]);
+$result = $stmt->fetch();
 
-$conn->getConnection()->close();
-
+var_dump($result);

@@ -1,15 +1,10 @@
 <?php
-$host="localhost";
-$username="root";
-$password = "";
-$db = "prueba";
-$port = 3307;
-$conn = new mysqli($host, $username, $password, $db, $port);
-$stmt = $conn->prepare("SELECT nombre FROM usuarios WHERE id=? ;");
+require_once "../conexion/Conexion.php";
+
+$conn = Conexion::getInstance();
+$stmt = $conn->getConnection()->prepare("SELECT nombre FROM usuarios WHERE id=?;");
 $id = 1;
-$stmt->bind_param("i",$id);
-$result = [];
-$stmt->bind_result($result);
-$stmt->execute();
+$stmt->execute([$id]);
+$result = $stmt->fetch();
 
 print_r($result);

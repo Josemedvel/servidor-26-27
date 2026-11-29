@@ -2,7 +2,7 @@
 
 class Conexion{
     private static ?Conexion $instance = null;
-    private mysqli $conn;
+    private PDO $conn;
 
     // Constructor privado para evitar "new Conexion()"
     private function __construct(
@@ -12,23 +12,23 @@ class Conexion{
         string $db,
         int $port = 3307
     ) {
-        $this->conn = new mysqli($host, $username, $password, $db, $port);
+        $dsn = "mysql:host=$host;port=$port;dbname=$db;charset=utf8mb4";
 
-        if ($this->conn->connect_error) {
-            throw new Exception("Error de conexión: " . $this->conn->connect_error);
-        }
-
-        // Opcional: charset
-        $this->conn->set_charset("utf8mb4");
+        $this->conn = new PDO($dsn, $username, $password, [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_EMULATE_PREPARES => false,
+            PDO::ATTR_PERSISTENT => false,
+        ]);
     }
 
     // Método estático para obtener la única instancia
     public static function getInstance(
         string $host = 'localhost',
-        string $username = 'root',
-        string $password = '',
-        string $db = 'prueba',
-        int $port = 3307
+        string $username = 'jose',
+        string $password = '1234',
+        string $db = 'test',
+        int $port = 3306
     ): Conexion {
         if (self::$instance === null) {
             self::$instance = new self($host, $username, $password, $db, $port);
@@ -38,7 +38,7 @@ class Conexion{
     }
 
     // Acceso a la conexión real
-    public function getConnection(): mysqli
+    public function getConnection(): PDO
     {
         return $this->conn;
     }
