@@ -10,7 +10,7 @@ class Conexion{
         string $username,
         string $password,
         string $db,
-        int $port = 3307
+        int $port = 3306
     ) {
         $dsn = "mysql:host=$host;port=$port;dbname=$db;charset=utf8mb4";
 
@@ -27,8 +27,8 @@ class Conexion{
         string $host = 'localhost',
         string $username = 'jose',
         string $password = '1234',
-        string $db = 'test',
-        int $port = 3306
+        string $db = 'database',
+        int $port = 33060
     ): Conexion {
         if (self::$instance === null) {
             self::$instance = new self($host, $username, $password, $db, $port);
