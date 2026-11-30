@@ -18,7 +18,7 @@ $conn->exec("INSERT INTO usuarios (email, password, nombre) VALUES "
 $stmt = $conn->prepare("SELECT email,nombre, password FROM usuarios WHERE email LIKE :email OR nombre=:nombre;");
 
 $stmt->execute([
-    ':nombre' => 'ana',
+    ':nombre' => 'María',
     ':email' => '%@gmail.com',
 ]);
 $result = $stmt->fetchAll();

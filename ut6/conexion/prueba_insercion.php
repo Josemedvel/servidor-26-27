@@ -15,7 +15,7 @@ try{
         echo "No se ha insertado ningúna fila";
     }
 } catch (PDOException $pex) {
-    echo$pex->getCode() . PHP_EOL;
+    echo $pex->getCode() . PHP_EOL;
     echo $pex;
 } catch (Exception $ex){
     echo $ex;

@@ -17,11 +17,12 @@ $conn->exec("INSERT INTO usuarios (email, password, nombre) VALUES "
 
 $stmt = $conn->prepare("SELECT email,nombre, password FROM usuarios WHERE email LIKE :email OR nombre=:nombre;");
 
-$nombre = 'ana';
+$nombre = 'María';
 $email = '%@gmail.com';
 
-$stmt->bindParam(':nombre',$nombre , PDO::PARAM_STR);
+$stmt->bindValue(':nombre',$nombre , PDO::PARAM_STR);
 $stmt->bindParam(':email', $email, PDO::PARAM_STR);
+$email = '%@yahoo.com';
 $stmt->execute();
 $result = $stmt->fetchAll();
 
