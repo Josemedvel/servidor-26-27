@@ -60,13 +60,15 @@ try{
     if(!$res){
         $_SESSION["error"][] = 'Error al registrar';
     }
+    $id = $conn->lastInsertId();
     session_regenerate_id();
     $_SESSION["email"] = $email;
-    $_SESSION["id"] = $id
+    $_SESSION["id"] = $id;
+    $_SESSION["name"] = $name;
 } catch (PDOException $ex) {
     $_SESSION["error"][] = "Correo ya registrado";
 }
 
 
-header("Location: formulario_registro.php");
+header("Location: perfil.php");
 exit;

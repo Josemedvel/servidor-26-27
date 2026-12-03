@@ -8,19 +8,7 @@ session_start();
     </head>
     <body>
         <?php
-        $errores = [];
-        if(isset($_SESSION["error"])){
-            $errores = $_SESSION["error"];
-            unset($_SESSION["error"]);
-        }
-        if(count($errores) != 0){
-            echo "<div id='errores'>";
-            foreach($errores as $error){
-                echo "$error<br>";
-            }
-            echo "</div>";
-        }
-
+        require_once 'mostrar_errores.php';
         ?>
         <form method="post" action="proc_registro.php">
             <p>Nombre: <input type="text" name="name" required></p>
