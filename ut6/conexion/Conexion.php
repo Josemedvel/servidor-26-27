@@ -24,7 +24,7 @@ class Conexion{
 
     // Método estático para obtener la única instancia
     public static function getInstance(
-        string $host = 'localhost',
+        string $host = 'mysql',
         string $username = 'root',
         string $password = '',
         string $db = 'prueba',

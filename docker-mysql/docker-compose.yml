@@ -1,4 +1,16 @@
 services:
+  php:
+    build:
+      context: ./php-make
+    volumes:
+      - ..:/var/www/html
+      - ./php-make/php.ini:/usr/local/etc/php/conf.d/development.ini:ro
+    ports:
+      - "${PHP_PORT:-8080}:80"
+    networks:
+      - mysql
+    restart: always
+
   mysql:
     container_name: mysql_container
     image: mysql

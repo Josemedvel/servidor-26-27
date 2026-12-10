@@ -13,7 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $mensaje = 'Introduce un usuario y una contraseña válidos.';
     } else {
         try {
-            $conexion = Conexion::getInstance('127.0.0.1', $usuario, $password, 'inicio_sesion', 3307);
+            $conexion = Conexion::getInstance('mysql', $usuario, $password, 'inicio_sesion', 3306);
             $resultado = $conexion->getConnection()
                 ->query('SELECT DATABASE() AS base_datos, VERSION() AS version')
                 ->fetch();
