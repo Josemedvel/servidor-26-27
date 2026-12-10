@@ -25,10 +25,10 @@ class Conexion{
     // Método estático para obtener la única instancia
     public static function getInstance(
         string $host = 'localhost',
-        string $username = 'jose',
-        string $password = '1234',
-        string $db = 'database',
-        int $port = 33060
+        string $username = 'root',
+        string $password = '',
+        string $db = 'prueba',
+        int $port = 3307
     ): Conexion {
         if (self::$instance === null) {
             self::$instance = new self($host, $username, $password, $db, $port);
