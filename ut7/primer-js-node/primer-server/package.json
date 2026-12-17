@@ -5,7 +5,7 @@
   "license": "ISC",
   "author": "jose",
   "type": "module",
-  "main": "app.mjs",
+  "main": "metodos_respuesta.mjs",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "run": "node app.mjs"
